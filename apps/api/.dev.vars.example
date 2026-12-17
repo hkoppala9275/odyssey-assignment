@@ -1,0 +1,9 @@
+# Copy to .dev.vars (git-ignored). Used by `wrangler dev` and `pnpm agent:demo`.
+DATABASE_URL=postgres://postgres:postgres@localhost:5433/odyssey
+# google | openai | anthropic
+LLM_PROVIDER=google
+# Optional; defaults: google=gemini-3.5-flash-lite, openai=gpt-4.1-mini, anthropic=claude-haiku-4-5
+LLM_MODEL=
+GOOGLE_GENERATIVE_AI_API_KEY=
+OPENAI_API_KEY=
+ANTHROPIC_API_KEY=

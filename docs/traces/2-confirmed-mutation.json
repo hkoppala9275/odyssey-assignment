@@ -1,0 +1,154 @@
+{
+  "scenario": "Change settings with operator confirmation",
+  "model": "google.generative-ai:gemini-3.5-flash-lite",
+  "simulatedTime": "2026-12-16T11:00:00Z",
+  "prompt": "Set the delivery minimum to €20 and the fee to €3.50. Leave pickup unchanged.",
+  "reply": "I have proposed the following changes:\n- **Delivery minimum subtotal**: €15.00 → €20.00\n- **Delivery fee**: €2.50 → €3.50\n\nPlease press **Confirm** to apply these changes.",
+  "stopReason": "completed",
+  "steps": [
+    {
+      "step": 1,
+      "toolCalls": [
+        {
+          "toolCallId": "call_12445677384130051816",
+          "toolName": "propose_settings_change",
+          "input": {
+            "changes": {
+              "deliveryMinSubtotalCents": 2000,
+              "deliveryFeeCents": 350
+            }
+          }
+        }
+      ],
+      "toolResults": [
+        {
+          "toolCallId": "call_12445677384130051816",
+          "toolName": "propose_settings_change",
+          "output": {
+            "ok": true,
+            "data": {
+              "operationId": "79834729-d1a1-42ab-832f-93d2f23998d0",
+              "status": "proposed",
+              "summary": "Update settings: deliveryMinSubtotalCents €15.00 → €20.00; deliveryFeeCents €2.50 → €3.50",
+              "requiresOperatorConfirmation": true,
+              "diff": [
+                {
+                  "field": "deliveryMinSubtotalCents",
+                  "from": "€15.00",
+                  "to": "€20.00"
+                },
+                {
+                  "field": "deliveryFeeCents",
+                  "from": "€2.50",
+                  "to": "€3.50"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "text": "I have proposed the following changes:\n- **Delivery minimum subtotal**: €15.00 → €20.00\n- **Delivery fee**: €2.50 → €3.50\n\nPlease press **Confirm** to apply these changes.",
+      "toolCalls": [],
+      "toolResults": []
+    }
+  ],
+  "proposals": [
+    {
+      "operationId": "79834729-d1a1-42ab-832f-93d2f23998d0",
+      "summary": "Update settings: deliveryMinSubtotalCents €15.00 → €20.00; deliveryFeeCents €2.50 → €3.50",
+      "diff": [
+        {
+          "field": "deliveryMinSubtotalCents",
+          "from": "€15.00",
+          "to": "€20.00"
+        },
+        {
+          "field": "deliveryFeeCents",
+          "from": "€2.50",
+          "to": "€3.50"
+        }
+      ]
+    }
+  ],
+  "operatorConfirmations": [
+    {
+      "operationId": "79834729-d1a1-42ab-832f-93d2f23998d0",
+      "outcome": "executed",
+      "result": {
+        "changed": [
+          "deliveryMinSubtotalCents",
+          "deliveryFeeCents"
+        ],
+        "version": 2,
+        "settings": {
+          "timezone": "Europe/Paris",
+          "autoAccept": false,
+          "weeklyHours": {
+            "fri": {
+              "open": "11:30",
+              "close": "23:30"
+            },
+            "mon": null,
+            "sat": {
+              "open": "11:30",
+              "close": "23:30"
+            },
+            "sun": {
+              "open": "12:00",
+              "close": "21:00"
+            },
+            "thu": {
+              "open": "11:30",
+              "close": "22:30"
+            },
+            "tue": {
+              "open": "11:30",
+              "close": "22:30"
+            },
+            "wed": {
+              "open": "11:30",
+              "close": "22:30"
+            }
+          },
+          "pickupEnabled": true,
+          "acceptingOrders": true,
+          "deliveryEnabled": true,
+          "prepTimeMinutes": 20,
+          "deliveryFeeCents": 350,
+          "pickupMinSubtotalCents": 0,
+          "deliveryMinSubtotalCents": 2000
+        },
+        "updatedAt": "2026-12-16T11:00:00.000Z"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "model actually responded (not model_error)",
+      "pass": true
+    },
+    {
+      "name": "exactly one proposal",
+      "pass": true
+    },
+    {
+      "name": "delivery minimum is 2000 cents after confirm",
+      "pass": true
+    },
+    {
+      "name": "delivery fee is 350 cents after confirm",
+      "pass": true
+    },
+    {
+      "name": "pickup settings unchanged",
+      "pass": true
+    },
+    {
+      "name": "settings version bumped exactly once",
+      "pass": true
+    }
+  ]
+}

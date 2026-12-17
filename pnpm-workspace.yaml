@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+
+# Native binaries needed by wrangler (workerd) and vite/tsx (esbuild).
+onlyBuiltDependencies:
+  - esbuild
+  - workerd

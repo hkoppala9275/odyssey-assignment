@@ -1,0 +1,18 @@
+{
+  "name": "odyssey-assignment",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "db:up": "docker compose up -d --wait",
+    "db:setup": "pnpm --filter @odyssey/api db:setup",
+    "bootstrap": "pnpm db:up && pnpm db:setup && pnpm generate",
+    "generate": "pnpm --filter @odyssey/api contract && pnpm --filter @odyssey/web generate",
+    "dev": "pnpm --parallel --filter @odyssey/api --filter @odyssey/web dev",
+    "test": "pnpm --filter @odyssey/api test",
+    "typecheck": "pnpm --filter @odyssey/api typecheck && pnpm --filter @odyssey/web exec tsc",
+    "agent:demo": "pnpm --filter @odyssey/api agent:demo"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

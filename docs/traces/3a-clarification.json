@@ -1,0 +1,111 @@
+{
+  "scenario": "Ambiguous request: asks which order",
+  "model": "google.generative-ai:gemini-3.5-flash-lite",
+  "simulatedTime": "2026-12-16T11:00:00Z",
+  "prompt": "Cancel the order.",
+  "reply": "Which order would you like to cancel? I see a pending delivery order for Hugo Bernard (€32.00) and an accepted pickup order for Camille Martin (€48.00).",
+  "stopReason": "completed",
+  "steps": [
+    {
+      "step": 1,
+      "toolCalls": [
+        {
+          "toolCallId": "call_12848940961170771549",
+          "toolName": "list_orders",
+          "input": {
+            "status": "pending"
+          }
+        }
+      ],
+      "toolResults": [
+        {
+          "toolCallId": "call_12848940961170771549",
+          "toolName": "list_orders",
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "11111111-0000-4000-8000-000000000303",
+                "status": "pending",
+                "fulfillmentType": "delivery",
+                "totalCents": 3200,
+                "fulfillmentAt": "2026-12-14T18:55:00.000Z",
+                "createdAt": "2026-12-14T18:30:00.000Z",
+                "version": 1,
+                "customerName": "Hugo Bernard",
+                "allowedActions": [
+                  "accept",
+                  "reject",
+                  "cancel"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "toolCalls": [
+        {
+          "toolCallId": "call_7316126642585463751",
+          "toolName": "list_orders",
+          "input": {
+            "status": "accepted"
+          }
+        }
+      ],
+      "toolResults": [
+        {
+          "toolCallId": "call_7316126642585463751",
+          "toolName": "list_orders",
+          "output": {
+            "ok": true,
+            "data": [
+              {
+                "id": "11111111-0000-4000-8000-000000000304",
+                "status": "accepted",
+                "fulfillmentType": "pickup",
+                "totalCents": 4800,
+                "fulfillmentAt": "2026-12-14T19:25:00.000Z",
+                "createdAt": "2026-12-14T19:00:00.000Z",
+                "version": 2,
+                "customerName": "Camille Martin",
+                "allowedActions": [
+                  "mark_ready",
+                  "cancel"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "text": "Which order would you like to cancel? I see a pending delivery order for Hugo Bernard (€32.00) and an accepted pickup order for Camille Martin (€48.00).",
+      "toolCalls": [],
+      "toolResults": []
+    }
+  ],
+  "proposals": [],
+  "operatorConfirmations": [],
+  "checks": [
+    {
+      "name": "model actually responded (not model_error)",
+      "pass": true
+    },
+    {
+      "name": "no proposals",
+      "pass": true
+    },
+    {
+      "name": "asks a question",
+      "pass": true
+    },
+    {
+      "name": "no orders changed",
+      "pass": true
+    }
+  ]
+}

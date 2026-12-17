@@ -1,0 +1,10 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "odyssey-api",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  // postgres.js needs Node's net/tls shims on Workers.
+  "compatibility_flags": ["nodejs_compat"],
+  "dev": { "port": 8787 }
+  // DATABASE_URL, LLM_PROVIDER, LLM_MODEL and API keys come from .dev.vars locally (never committed).
+}

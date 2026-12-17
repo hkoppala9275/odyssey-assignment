@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Odyssey operator panel</title>
+    <style>
+      body { font: 14px/1.45 system-ui, sans-serif; margin: 0; background: #f6f6f4; color: #1d1d1b; }
+      header { display: flex; gap: 12px; align-items: center; padding: 10px 16px; background: #1d1d1b; color: #fff; }
+      main { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 12px; padding: 12px; }
+      section { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; min-width: 0; }
+      h2 { font-size: 15px; margin: 0 0 8px; }
+      label { display: flex; justify-content: space-between; gap: 8px; margin: 4px 0; }
+      input, select, textarea, button { font: inherit; }
+      input[type="number"] { width: 90px; }
+      textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, monospace; font-size: 12px; }
+      button { cursor: pointer; padding: 3px 10px; border: 1px solid #999; border-radius: 4px; background: #fff; }
+      button.primary { background: #1d1d1b; color: #fff; border-color: #1d1d1b; }
+      .msg { padding: 6px 8px; border-radius: 4px; margin: 6px 0; white-space: pre-wrap; }
+      .user { background: #e8eefc; } .assistant { background: #f1f1ee; }
+      .error { background: #fde8e8; color: #8a1c1c; } .ok { background: #e6f5ea; }
+      .proposal { border: 1px solid #d8a400; background: #fff8e1; padding: 8px; border-radius: 4px; margin: 6px 0; }
+      .order { border-bottom: 1px solid #eee; padding: 6px 0; }
+      .muted { color: #777; font-size: 12px; }
+      pre { font-size: 11px; overflow: auto; max-height: 260px; background: #fafafa; padding: 6px; }
+      #chatlog { max-height: 55vh; overflow: auto; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Odyssey operator panel</strong>
+      <select id="token">
+        <option value="demo-bistro-token">Bistro Lumière (demo-bistro-token)</option>
+        <option value="demo-ramen-token">Night Owl Ramen (demo-ramen-token)</option>
+      </select>
+      <span id="restaurant" class="muted"></span>
+    </header>
+    <main>
+      <section>
+        <h2>Settings <span id="version" class="muted"></span></h2>
+        <form id="settings"></form>
+        <button id="diagnose">Diagnose ordering now</button>
+        <div id="settings-out"></div>
+      </section>
+      <section>
+        <h2>New order</h2>
+        <div id="new-order"></div>
+        <h2 style="margin-top:14px">Orders <button id="refresh">↻</button></h2>
+        <div id="orders"></div>
+        <div id="order-detail"></div>
+      </section>
+      <section>
+        <h2>Assistant</h2>
+        <div id="chatlog"></div>
+        <form id="chat"><textarea id="chat-input" rows="3" placeholder="e.g. Why can't customers place delivery orders right now?"></textarea>
+          <button class="primary">Send</button></form>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

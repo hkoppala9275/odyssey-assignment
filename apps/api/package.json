@@ -1,0 +1,36 @@
+{
+  "name": "@odyssey/api",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "dependencies": {
+    "@ai-sdk/anthropic": "^2.0.117",
+    "@ai-sdk/google": "^2.0.115",
+    "@ai-sdk/openai": "^2.0.146",
+    "@hono/zod-openapi": "^1",
+    "ai": "^5.0.300",
+    "drizzle-orm": "^0.45.4",
+    "drizzle-zod": "^0.8.3",
+    "hono": "^4.13.27",
+    "postgres": "^3.4.11",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261214.1",
+    "@types/node": "^22.20.8",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.175.0"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:generate": "drizzle-kit generate",
+    "db:setup": "tsx scripts/setup.ts",
+    "contract": "tsx scripts/export-openapi.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p .",
+    "agent:demo": "tsx scripts/agent-demo.ts"
+  }
+}
